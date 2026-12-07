@@ -1,0 +1,39 @@
+import pandas as pd
+import numpy as np
+
+
+data = {
+    'Name': ['Amit', 'Sara', 'John', 'Priya', 'Amit', 'Rahul'],
+    'Age': [20, 21, np.nan, 22, 20, 25],
+    'Marks': [85, 90, 78, np.nan, 85, 150],
+    'City': ['Mumbai', 'Pune', 'Mumbai', 'Delhi', 'Mumbai', 'pune']
+}
+
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+display(df)
+
+
+df = df.drop_duplicates()
+
+print("Dataset after removing duplicates:")
+display(df)
+
+
+print("Missing Values:")
+print(df.isnull().sum())
+
+
+from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+
+cols = ['Temperature', 'Humidity', 'Rainfall']
+
+df[cols] = scaler.fit_transform(df[cols])
+print(df)
+
+
+
