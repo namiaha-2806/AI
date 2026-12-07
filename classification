@@ -1,0 +1,33 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
+data = {
+    'Max_Temp': [30,32,34,36,38,40,42,44,35,39,41,45,31,37,43,46],
+    'Humidity': [80,75,70,65,60,55,50,45,85,62,58,40,78,68,48,35],
+    'Heat_Index': [32,34,36,38,41,44,46,49,36,42,45,50,33,39,47,52],
+    'Heatwave_Status': [0,0,0,0,0,1,1,1,0,1,1,1,0,0,1,1]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+
+X = df.drop('Heatwave_Status', axis=1)
+y = df['Heatwave_Status']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y
+)
+
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("Classification Report:\n", classification_report(y_test, y_pred))
