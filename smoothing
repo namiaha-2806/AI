@@ -1,0 +1,81 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+
+
+marks = df['Marks']
+
+bins = np.array_split(np.sort(marks), 3)
+
+print("Original bins:")
+for i, b in enumerate(bins):
+    print(f"Bin {i+1}: {list(b)}")
+
+
+smooth_mean = []
+
+for b in bins:
+    mean_value = np.mean(b)
+    smooth_mean.extend([mean_value] * len(b))
+
+df['Smoothed_Mean'] = smooth_mean
+
+display(df)
+
+
+
+
+from scipy.stats import linregress
+
+x = df['Study_Hours']
+y = df['Marks']
+
+slope, intercept, r, p, std_err = linregress(x, y)
+
+df['Regression_Smoothed'] = intercept + slope * x
+
+print("Slope:", slope)
+print("Intercept:", intercept)
+print("Correlation:", r)
+
+display(df)
+
+
+plt.scatter(x, y, label='Original Data')
+
+plt.plot(x, df['Regression_Smoothed'],
+         color='red', label='Regression Line')
+
+plt.xlabel('Study Hours')
+plt.ylabel('Marks')
+plt.title('Regression-Based Data Smoothing')
+
+plt.legend()
+plt.show()
+
+
+table = [
+    [30, 10],
+    [20, 20],
+    [10, 30]
+]
+
+contingency_df = pd.DataFrame(
+    table,
+    index=['Self Study', 'Group Study', 'Online Learning'],
+    columns=['Pass', 'Fail']
+)
+
+print("Contingency Table:")
+display(contingency_df)
+
+
+chi2, p_value, dof, expected = stats.chi2_contingency(table)
+
+print("Chi-Square Statistic:", chi2)
+print("P-Value:", p_value)
+print("Degrees of Freedom:", dof)
+
+print("\nExpected Frequencies:")
+print(expected)
