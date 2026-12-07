@@ -1,0 +1,59 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+
+data = {
+    'Temperature': [22, 24, 25, 27, 28, 29, 30, 31, 32, 33,
+                    34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+    'Humidity': [85, 80, 82, 78, 75, 74, 72, 70, 68, 65,
+                 64, 62, 60, 58, 55, 50, 48, 45, 40, 35],
+    'Rainfall': [25, 22, 20, 18, 15, 14, 12, 10, 9, 8,
+                 7, 6, 5, 4, 3, 2, 1, 0, 0, 0]
+}
+
+df = pd.DataFrame(data)
+
+print("Weather Dataset:")
+display(df)
+
+
+scaler = StandardScaler()
+X = scaler.fit_transform(df)
+
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+
+df['Cluster'] = kmeans.fit_predict(X)
+
+print("Clustered Dataset:")
+display(df)
+
+print("\nCluster Distribution:")
+print(df['Cluster'].value_counts().sort_index())
+
+
+sns.scatterplot(
+    data=df,
+    x='Temperature',
+    y='Humidity',
+    hue='Cluster',
+    palette='Set1',
+    s=100
+)
+
+plt.title("K-Means Weather Clustering")
+plt.show()
+
+
+centres = scaler.inverse_transform(kmeans.cluster_centers_)
+
+centres = pd.DataFrame(
+    centres,
+    columns=['Temperature', 'Humidity', 'Rainfall']
+)
+
+print("Cluster Centres:")
+display(centres)
