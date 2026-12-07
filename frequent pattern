@@ -1,0 +1,36 @@
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+transactions = [
+    ['High_Temp', 'Low_Humidity', 'No_Rain', 'Heatwave'],
+    ['High_Temp', 'Low_Humidity', 'No_Rain', 'Heatwave'],
+    ['High_Temp', 'High_Humidity', 'No_Rain', 'Heatwave'],
+    ['High_Temp', 'Low_Humidity', 'Low_Wind', 'Heatwave'],
+    ['Normal_Temp', 'High_Humidity', 'Rain', 'Normal'],
+    ['Normal_Temp', 'High_Humidity', 'Rain', 'Normal'],
+    ['Normal_Temp', 'Low_Humidity', 'Rain', 'Normal'],
+    ['High_Temp', 'Low_Humidity', 'No_Rain', 'Heatwave'],
+    ['Normal_Temp', 'High_Humidity', 'Low_Wind', 'Normal'],
+    ['High_Temp', 'Low_Humidity', 'No_Rain', 'Heatwave']
+]
+
+te = TransactionEncoder()
+data = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(data, columns=te.columns_)
+
+print(df)
+
+
+frequent_items = apriori(df, min_support=0.2, use_colnames=True)
+
+rules = association_rules(
+    frequent_items, metric="confidence", min_threshold=0.5
+)
+
+print("Frequent Patterns:")
+print(frequent_items)
+
+print("\nAssociation Rules:")
+print(rules[['antecedents', 'consequents', 'support',
+             'confidence', 'lift']])
